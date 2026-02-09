@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: white;
+    font-family: "Microsoft YaHei", "Heiti SC", sans-serif;
+    overflow: hidden;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main-content {
+    display: flex;
+    align-items: flex-start;
+}
+
+.left-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-right: 10px;
+    padding-top: 10px;
+}
+
+.title-cn {
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.remain-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.red-bar {
+    width: 5px;
+    height: 32px;
+    background-color: #E60000;
+    margin-right: 8px;
+}
+
+.remain-text {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.time-block {
+    display: flex;
+    align-items: baseline;
+}
+
+.time-huge {
+    font-size: 100px;
+    font-weight: bold;
+    color: #E60000;
+    line-height: 0.8;
+    font-family: "Impact", "Arial Black", sans-serif;
+}
+
+.time-small-group {
+    display: flex;
+    flex-direction: column;
+    margin-left: 5px;
+}
+
+.time-small {
+    font-size: 30px;
+    color: #8899A6;
+    font-family: "Arial", sans-serif;
+}
+
+.unit-cn {
+    font-size: 30px;
+    margin-top: 5px;
+}
+
+.bottom-info {
+    margin-top: 10px;
+    padding-left: 60px; /* Align with text roughly */
+}
+
+.title-en {
+    font-size: 14px;
+    color: #CCCCCC;
+    letter-spacing: 1px;
+    font-family: "Arial", sans-serif;
+    font-weight: bold;
+}
+
+.remain-en {
+    font-size: 14px;
+    color: #CCCCCC;
+    letter-spacing: 1px;
+    font-family: "Arial", sans-serif;
+    font-weight: bold;
+}

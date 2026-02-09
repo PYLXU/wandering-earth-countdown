@@ -1,0 +1,34 @@
+{
+  "id": "wandering-earth-countdown",
+  "name": "倒计时.流浪地球",
+  "version": "1.0.1",
+  "type": "component",
+  "author": "OrbiBoard",
+  "entry": "index.html",
+  "description": "流浪地球风格倒计时，支持目标时间设置",
+  "icon": "ri-timer-flash-line",
+  "group": "desktop_widget",
+  "defaultTransparent": true,
+  "recommendedSize": {
+    "width": 400,
+    "height": 150
+  },
+  "configSchema": {
+    "title": {
+      "type": "string",
+      "title": "标题 (中文)",
+      "default": "距太阳氦闪"
+    },
+    "titleEn": {
+      "type": "string",
+      "title": "标题 (英文)",
+      "default": "THE SOLAR HELIUM FLASH"
+    },
+    "targetTime": {
+      "type": "datetime",
+      "title": "目标时间",
+      "description": "请选择倒计时目标时间",
+      "default": ""
+    }
+  }
+}

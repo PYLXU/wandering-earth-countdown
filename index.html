@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Wandering Earth Countdown</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-content">
+        <div class="left-block">
+            <div class="title-cn">距太阳氦闪</div>
+            <div class="remain-wrapper">
+                <div class="red-bar"></div>
+                <div class="remain-text">还剩</div>
+            </div>
+        </div>
+        <div class="time-block">
+            <div class="time-huge" id="time-huge">--</div>
+            <div class="time-small-group">
+                <div class="time-small" id="time-small"></div>
+                <div class="unit-cn" id="unit-cn">分</div>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-info">
+        <div class="title-en">THE SOLAR HELIUM FLASH</div>
+        <div class="remain-en" id="remain-en">WAITING FOR SIGNAL</div>
+    </div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+
+        let targetTime = null;
+        let title = "距太阳氦闪";
+        let titleEn = "THE SOLAR HELIUM FLASH";
+        let timer = null;
+
+        function parseTime(str) {
+            if (!str) return null;
+            const d = new Date(str);
+            if (isNaN(d.getTime())) return null;
+            return d;
+        }
+
+        function updateUI(diffSeconds) {
+            const days = Math.floor(diffSeconds / (24 * 3600));
+            const hours = Math.floor((diffSeconds % (24 * 3600)) / 3600);
+            const minutes = Math.floor((diffSeconds % 3600) / 60);
+            const seconds = diffSeconds % 60;
+
+            let huge = "";
+            let small = "";
+            let unit = "";
+            let enText = "";
+
+            // Logic: 天时 -> 时分 -> 分秒 -> 秒
+            if (days > 0) {
+                // > 24 hours (approx, actually if days >= 1)
+                huge = days;
+                small = ":" + (hours < 10 ? '0' + hours : hours);
+                unit = "天";
+                enText = `IN ${days} DAYS ${hours} HOURS`;
+            } else if (hours > 0) {
+                // < 1 day, > 0 hours
+                huge = hours;
+                small = ":" + (minutes < 10 ? '0' + minutes : minutes);
+                unit = "时";
+                enText = `IN ${hours} HOURS ${minutes} MINUTES`;
+            } else if (minutes > 0) {
+                // < 1 hour, > 0 minutes
+                huge = minutes;
+                small = ":" + (seconds < 10 ? '0' + seconds : seconds);
+                unit = "分";
+                enText = `IN ${minutes} MINUTES ${seconds} SECONDS`;
+            } else {
+                // < 1 minute
+                huge = seconds;
+                small = ""; // Hide small
+                unit = "秒";
+                enText = `IN ${seconds} SECONDS`;
+            }
+
+            document.getElementById('time-huge').innerText = huge;
+            document.getElementById('time-small').innerText = small;
+            document.getElementById('unit-cn').innerText = unit;
+            
+            document.querySelector('.title-cn').innerText = title;
+            document.querySelector('.title-en').innerText = titleEn;
+            document.getElementById('remain-en').innerText = enText;
+        }
+
+        function update() {
+            if (!targetTime) {
+                document.getElementById('remain-en').innerText = "PLEASE SET TIME";
+                return;
+            }
+
+            const now = Date.now();
+            let diff = Math.floor((targetTime.getTime() - now) / 1000);
+            
+            if (diff < 0) {
+                diff = 0;
+                // Optional: Stop timer? Or keep showing 0?
+                // For "Doomsday" style, 0 is final.
+            }
+            
+            updateUI(diff);
+        }
+
+        function startTimer() {
+            if (timer) clearInterval(timer);
+            update();
+            timer = setInterval(update, 1000);
+        }
+
+        ipcRenderer.on('config-updated', (event, config) => {
+            if (config.title) title = config.title;
+            if (config.titleEn) titleEn = config.titleEn;
+            
+            if (config.targetTime) {
+                targetTime = parseTime(config.targetTime);
+            } else {
+                targetTime = null;
+            }
+            
+            if (!targetTime && config.duration) {
+                 targetTime = new Date(Date.now() + config.duration * 60000);
+            }
+
+            update();
+            // Ensure timer is running
+            if (!timer) startTimer();
+        });
+        
+        // Initial start
+        startTimer();
+    </script>
+</body>
+</html>
